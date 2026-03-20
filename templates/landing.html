@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}ResumeBot — Intelligent Resume Screening{% endblock %}
+
+{% block content %}
+<div class="landing">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Powered by Google Gemini &amp; Groq Llama</div>
+            <h1 class="hero-title">
+                Intelligent Resume<br>
+                <span class="gradient-text">Screening Bot</span>
+            </h1>
+            <p class="hero-subtitle">
+                Automate your hiring pipeline with LLM-based resume parsing, semantic
+                relevance scoring, and fuzzy skill matching — delivering ranked candidate
+                shortlists in seconds.
+            </p>
+            <div class="hero-actions">
+                <a href="/register" class="btn btn-primary btn-lg">Create Account</a>
+                <a href="/login" class="btn btn-outline btn-lg">Sign In</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">LLM</span>
+                    <span class="stat-label">Resume Parsing</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Scoring Dimensions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">File Formats (PDF, DOCX, TXT)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="features">
+        <h2 class="section-title">How It Works</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>1. Define the Role</h3>
+                <p>Specify required skills, minimum experience, education level, and a job description.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>2. Upload Resumes</h3>
+                <p>Bulk-upload PDF, DOCX, or TXT resumes. The LLM extracts structured data automatically.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>3. Multi-Dimensional Scoring</h3>
+                <p>Fuzzy skill matching, sentence-transformer semantic similarity, and rule-based qualification checks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>4. Ranked Shortlist</h3>
+                <p>Candidates ranked by total score with detailed breakdowns, status badges, and CSV export.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-section">
+        <h2 class="section-title">Built on Production-Grade AI</h2>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-logo">✦</div>
+                <div class="tech-info">
+                    <h4>Google Gemini 2.5 Flash</h4>
+                    <p>Fast, accurate LLM resume parsing via LangChain</p>
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-logo">⚡</div>
+                <div class="tech-info">
+                    <h4>Groq · Llama 3.3 70B</h4>
+                    <p>Ultra-fast inference for high-volume screening workloads</p>
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-logo">🔍</div>
+                <div class="tech-info">
+                    <h4>Sentence Transformers</h4>
+                    <p>all-MiniLM-L6-v2 for semantic resume–JD similarity scoring</p>
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-logo">🐍</div>
+                <div class="tech-info">
+                    <h4>FastAPI + spaCy</h4>
+                    <p>Async API backend with NLP fallback parsing pipeline</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ResumeBot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <a href="/jobs/new" class="btn btn-primary">+ New Job</a>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid" id="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-icon">💼</div>
+        <div class="stat-card-info">
+            <span class="stat-card-number">{{ jobs|length }}</span>
+            <span class="stat-card-label">Total Jobs</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-icon">👥</div>
+        <div class="stat-card-info">
+            <span class="stat-card-number">{{ jobs|sum(attribute='candidate_count') }}</span>
+            <span class="stat-card-label">Candidates</span>
+        </div>
+    </div>
+</div>
+
+<!-- Jobs Table -->
+<div class="card">
+    <div class="card-header">
+        <h2>Your Jobs</h2>
+    </div>
+    <div class="card-body">
+        {% if jobs %}
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Required Skills</th>
+                        <th>Min Exp</th>
+                        <th>Education</th>
+                        <th>Candidates</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td class="font-medium">{{ job.title }}</td>
+                        <td>
+                            <div class="skill-tags">
+                                {% for skill in job.required_skills.split(',')[:3] %}
+                                <span class="skill-tag">{{ skill.strip() }}</span>
+                                {% endfor %}
+                                {% if job.required_skills.split(',')|length > 3 %}
+                                <span class="skill-tag-more">+{{ job.required_skills.split(',')|length - 3 }}</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>{{ job.min_experience }} yrs</td>
+                        <td>{{ job.education or '—' }}</td>
+                        <td>{{ job.candidate_count }}</td>
+                        <td>{{ job.created_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            <div class="action-btns">
+                                <a href="/upload/{{ job.id }}" class="btn btn-sm btn-primary">Upload</a>
+                                <a href="/results/{{ job.id }}" class="btn btn-sm btn-outline">Results</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No jobs yet</h3>
+            <p>Create your first job posting to start screening resumes.</p>
+            <a href="/jobs/new" class="btn btn-primary">Create Job</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

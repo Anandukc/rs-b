@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}{{ candidate.name or 'Candidate' }} — ResumeBot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Candidate Details</h1>
+    <a href="/results/{{ job.id }}" class="btn btn-ghost">← Back to Results</a>
+</div>
+
+<div class="candidate-detail">
+    <!-- Summary Card -->
+    <div class="card candidate-summary">
+        <div class="card-body">
+            <div class="candidate-top">
+                <div class="candidate-avatar">
+                    {{ (candidate.name or 'U')[0]|upper }}
+                </div>
+                <div class="candidate-info">
+                    <h2>{{ candidate.name or 'Unknown' }}</h2>
+                    <p class="candidate-meta">
+                        {% if candidate.email %}📧 {{ candidate.email }}{% endif %}
+                        {% if candidate.phone %} &nbsp;|&nbsp; 📱 {{ candidate.phone }}{% endif %}
+                    </p>
+                    <p class="candidate-meta">
+                        🏢 {{ candidate.organizations or '—' }}
+                    </p>
+                </div>
+                <div class="candidate-status-area">
+                    <span class="status-badge status-badge-lg status-{{ candidate.status }}">
+                        {{ candidate.status|capitalize }}
+                    </span>
+                    <div class="total-score-display">
+                        <span class="big-score">{{ candidate.total_score|round(1) }}</span>
+                        <span class="score-label">/ 100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Score Breakdown -->
+    <div class="score-grid">
+        <div class="score-card">
+            <h3>Skill Score</h3>
+            <div class="score-ring" data-score="{{ candidate.skill_score }}" data-color="#6366f1">
+                <span class="score-value">{{ candidate.skill_score|round(1) }}</span>
+            </div>
+            <p>Based on skill overlap with required skills</p>
+        </div>
+        <div class="score-card">
+            <h3>Semantic Score</h3>
+            <div class="score-ring" data-score="{{ candidate.semantic_score }}" data-color="#06b6d4">
+                <span class="score-value">{{ candidate.semantic_score|round(1) }}</span>
+            </div>
+            <p>AI-powered content similarity analysis</p>
+        </div>
+        <div class="score-card">
+            <h3>Rule Score</h3>
+            <div class="score-ring" data-score="{{ candidate.rule_score }}" data-color="#f59e0b">
+                <span class="score-value">{{ candidate.rule_score|round(1) }}</span>
+            </div>
+            <p>Experience &amp; education requirements</p>
+        </div>
+    </div>
+
+    <!-- Skills Analysis -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Skills Analysis</h2>
+        </div>
+        <div class="card-body">
+            <div class="skills-analysis">
+                <div class="skills-column">
+                    <h3 class="skills-matched-title">✓ Matched Skills</h3>
+                    <div class="skill-tags">
+                        {% for skill in skill_analysis.matched %}
+                        <span class="skill-tag skill-matched">{{ skill }}</span>
+                        {% endfor %}
+                        {% if not skill_analysis.matched %}
+                        <span class="text-muted">No matching skills found</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="skills-column">
+                    <h3 class="skills-missing-title">✗ Missing Skills</h3>
+                    <div class="skill-tags">
+                        {% for skill in skill_analysis.missing %}
+                        <span class="skill-tag skill-missing">{{ skill }}</span>
+                        {% endfor %}
+                        {% if not skill_analysis.missing %}
+                        <span class="text-muted">All required skills present!</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Extracted Info -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Extracted Information</h2>
+        </div>
+        <div class="card-body">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Experience</span>
+                    <span class="info-value">{{ candidate.experience_years }} years</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Education</span>
+                    <span class="info-value">{{ candidate.education or 'Not detected' }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Resume File</span>
+                    <span class="info-value">{{ candidate.original_name }} ({{ candidate.file_type }})</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Requirements -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Job Requirements</h2>
+        </div>
+        <div class="card-body">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Job Title</span>
+                    <span class="info-value">{{ job.title }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Required Skills</span>
+                    <span class="info-value">{{ job.required_skills }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Min Experience</span>
+                    <span class="info-value">{{ job.min_experience }} years</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Education</span>
+                    <span class="info-value">{{ job.education or 'No requirement' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Upload Resumes — ResumeBot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Upload Resumes</h1>
+    <a href="/dashboard" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>{{ job.title }}</h2>
+        <p class="card-subtitle">Required: {{ job.required_skills }} | Min Exp: {{ job.min_experience }} yrs</p>
+    </div>
+    <div class="card-body">
+
+        <!-- LLM Provider Selector -->
+        <div class="llm-selector" id="llm-selector">
+            <h3>AI Parsing Provider</h3>
+            <div class="llm-selector-row">
+                <div class="form-group">
+                    <label for="llm-provider">Provider</label>
+                    <select id="llm-provider" class="form-control">
+                        {% for prov, model in provider_models.items() %}
+                        <option value="{{ prov }}" {% if prov == 'groq' %}selected{% endif %}>
+                            {{ prov | capitalize }} ({{ model }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <p class="llm-hint">AI extracts skills, experience, and contact details. Falls back to NLP if the API key is not configured.</p>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div class="upload-zone" id="upload-zone">
+            <div class="upload-icon">📁</div>
+            <h3>Drag & Drop Resumes Here</h3>
+            <p>or click to browse files</p>
+            <p class="upload-hint">Supports PDF, DOCX, TXT (max 10MB each)</p>
+            <input type="file" id="file-input" multiple
+                   accept=".pdf,.docx,.txt" hidden>
+        </div>
+
+        <!-- File List -->
+        <div class="file-list" id="file-list" style="display:none;">
+            <h3>Selected Files</h3>
+            <ul id="file-items"></ul>
+        </div>
+
+        <!-- Upload Button -->
+        <div class="upload-actions" id="upload-actions" style="display:none;">
+            <button class="btn btn-primary btn-lg" id="upload-btn"
+                    data-job-id="{{ job.id }}">
+                Upload & Process
+            </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="processing-indicator" id="processing" style="display:none;">
+            <div class="spinner"></div>
+            <h3>Processing Resumes...</h3>
+            <p>Extracting and analysing with AI + NLP, computing scores.</p>
+        </div>
+
+        <!-- Results -->
+        <div class="upload-results" id="upload-results" style="display:none;">
+            <h3>Processing Complete</h3>
+            <ul id="result-items"></ul>
+            <div class="upload-result-actions">
+                <a href="/results/{{ job.id }}" class="btn btn-primary">View Results</a>
+                <button class="btn btn-outline" id="upload-more-btn">Upload More</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    initUploadPage();
+</script>
+{% endblock %}
